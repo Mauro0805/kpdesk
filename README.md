@@ -1,5 +1,7 @@
 # KpDesk · README
 
+[Open the interactive demo](https://mauro0805.github.io/kpdesk/) · Select a ticket and switch between EN and PT without leaving the page.
+
 Was geomagnetic activity elevated when GPS failed? Match a ticket timestamp to NOAA/SWPC's estimated planetary Kp. The result provides global context. It cannot establish a local cause.
 
 [Português](#português-brasil) · [Design](DECISIONS.md) · [Acceptance criteria](REQUIREMENTS.md)
@@ -34,6 +36,8 @@ Unofficial project. Data credit NOAA/SWPC. No affiliation or endorsement. [NWS u
 ---
 
 ## Português (Brasil)
+
+[Abrir a demonstração interativa](https://mauro0805.github.io/kpdesk/) · Selecione um chamado e alterne entre EN e PT na mesma página.
 
 Havia atividade geomagnética elevada no horário da falha de GPS? O Kp planetário estimado pela NOAA/SWPC dá contexto global à triagem. Ele não determina a causa local.
 

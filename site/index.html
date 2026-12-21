@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KpDesk · GPS ticket triage</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="wrap">
+    <nav>
+      <strong><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#68edd1" stroke-width="2.5" aria-hidden="true"><circle cx="17" cy="17" r="12"/><path d="M1 18h10l4-9 5 16 3-7h10"/></svg>KpDesk</strong>
+      <div class="switch">
+        <button lang="en" aria-label="English" id="en">EN</button>
+        <button lang="pt-BR" aria-label="Português" id="pt">PT</button>
+      </div>
+    </nav>
+    <div class="hero">
+      <canvas width="980" height="480" aria-hidden="true"></canvas>
+      <div class="copy">
+        <small data-t="demo"></small>
+        <h1 data-t="title"></h1>
+        <p data-t="intro"></p>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <small data-t="choose"></small>
+    <div id="tickets"></div>
+    <p class="meta" data-t="date"></p>
+  </section>
+  <article aria-live="polite">
+    <div class="top"><small data-t="result"></small><span id="utc"></span></div>
+    <h2 id="status"></h2>
+    <div class="metrics">
+      <div><span data-t="index"></span><b id="kp"></b><div class="scale"><i></i></div><div class="ticks"><span>0</span><span>5</span><span>9</span></div></div>
+      <div><span data-t="stations"></span><b id="count"></b><div id="bars"></div><div class="coverage"></div></div>
+    </div>
+    <div class="note"><strong data-t="note"></strong><p id="advice"></p></div>
+    <p class="meta" data-t="limit"></p>
+  </article>
+</main>
+<footer class="wrap">
+  <span data-t="credit"></span>
+  <div><a href="https://www.spaceweather.gov/products/planetary-k-index">NOAA/SWPC ↗</a> &nbsp; <a href="https://github.com/Mauro0805/kpdesk">GitHub ↗</a></div>
+</footer>
+<script src="cases.js"></script>
+<script src="app.js"></script>
+</html>

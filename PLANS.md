@@ -1,5 +1,7 @@
 # KpDesk · PLANS
 
+Pages · Run `python build_site.py` and, with Playwright and Chromium available, `node site/check.cjs`. Repeat with the public URL as the argument after deployment. Check the Actions run for the tested commit.
+
 Checkpoint 2026-12-21 · CLI complete. Eight offline tests passed locally on Python 3.14.7. Live and frozen queries agreed at 18:00 UTC on Dec 17 (0.33, 6/8). The live window will expire.
 
 Next review the feed schema before changing validation. Replay all three README cases. On handoff record the tested revision, source date, commands, failures and next action.
@@ -7,6 +9,8 @@ Next review the feed schema before changing validation. Replay all three README 
 ---
 
 ## Português (Brasil)
+
+Pages · Execute `python build_site.py` e, com Playwright e Chromium disponíveis, `node site/check.cjs`. Repita passando a URL pública como argumento após publicar. Confira a execução no Actions para o commit testado.
 
 Marco de 21/12/2026 · CLI concluída. Oito testes offline passaram localmente no Python 3.14.7. Consulta direta e recorte coincidiram em 17/12 às 18h UTC (0,33, 6/8). A janela sairá do feed.
 
