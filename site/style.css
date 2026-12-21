@@ -1,75 +1,147 @@
 * {box-sizing:border-box}
-body {margin:0;background:#f3f6fa;color:#112640;font:16px/1.5 "Segoe UI",Arial,sans-serif}
-.wrap {width:min(1060px,90%);margin:auto}
-header {background:#091a32;color:white}
-nav,nav strong,footer,.top,#tickets button,.ticks {display:flex;align-items:center;justify-content:space-between}
-nav {height:72px;border-bottom:1px solid #ffffff20}
-nav strong {gap:10px;font-size:23px;letter-spacing:-1px}
-button {cursor:pointer;font:inherit;color:inherit;border:0;background:none}
-button:focus-visible {outline:3px solid #399afa;outline-offset:3px}
-.switch {background:#203653;border-radius:9px;padding:4px}
-.switch button {padding:6px 14px;font:bold 14px/1.5 Arial;border-radius:6px}
-.switch [aria-pressed=true] {background:#77ecd6;color:#091a32}
-.hero {position:relative;overflow:hidden;display:flex;align-items:center;min-height:236px}
-canvas {position:absolute;right:0;bottom:0;width:46%}
-.copy {position:relative;width:58%;padding:30px 0}
-small {font:bold 12px/1.5 Arial;text-transform:uppercase;letter-spacing:1.6px;color:#52647a}
-.copy small {color:#75edd8}
-h1,h2,p {margin:0}
-h1 {font-size:clamp(36px,4vw,56px);letter-spacing:-.045em;line-height:1.08;margin:10px 0 14px;text-wrap:balance}
-.copy p {max-width:480px;color:#c7d6ea;font-size:18px}
-main.wrap {display:grid;grid-template-columns:31% 1fr;gap:4%;margin:38px auto}
-section {padding-top:4px}
-#tickets {display:grid;gap:12px;margin:16px 0}
-#tickets button,article {background:white;border:1px solid #d8e1ed;border-radius:15px;box-shadow:0 3px 8px #182f5006}
-#tickets button {text-align:left;padding:18px 20px;gap:8px}
-#tickets button:hover {border-color:#008576}
-#tickets button[aria-pressed=true] {background:#e3faf5;border-color:#008576;box-shadow:inset 0 0 0 1px #008576;color:#006557}
-em,.meta,footer {font:14px/1.5 "Segoe UI",Arial,sans-serif;color:#52647a}
-em {display:block;margin-top:3px}
-time,#utc {font:600 14px Consolas,monospace}
-time {font-size:18px}
-article {padding:26px 30px;--accent:#007769}
-[data-state=high] {--accent:#af4a09}
-[data-state=missing] {--accent:#52647a}
-.top {gap:8px;flex-wrap:wrap}
-h2 {color:var(--accent);font-size:30px;letter-spacing:-1px;margin:6px 0 18px}
-.metrics {display:grid;grid-template-columns:1fr 1fr;gap:10%;border-top:1px solid #e2e9f0;padding:20px 0}
-.metrics span,.coverage {color:#52647a;font-size:14px}
-b {display:block;font-size:36px;letter-spacing:-1px;line-height:1.3;margin:3px 0 12px}
-.scale,#bars i {height:8px;background:#e2e9f0;border-radius:3px}
-.scale {position:relative;background:linear-gradient(to right,#58cbb7 55.55%,#ffba79 55.55%)}
-.scale i {position:absolute;top:50%;transform:translate(-50%,-50%);background:#112640;border:2px solid white;border-radius:50%;width:18px;height:18px}
-[data-state=missing] .scale {background:#e2e9f0}
+:root {
+  --paper:#f8f7f1;
+  --ink:#172520;
+  --muted:#505e57;
+  --line:#b9bdb4;
+  --signal:#b83712;
+  --mono:Consolas,"Liberation Mono",monospace;
+  --display:Georgia,"Times New Roman",serif;
+}
+body {
+  width:min(1140px,90%);
+  margin:auto;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.45 Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p {margin:0}
+button {cursor:pointer;color:inherit;background:none;border:0;font:inherit;padding:0}
+:focus-visible {outline:3px solid #126298;outline-offset:4px}
+.mast,.mast strong,.intro,.top,footer {display:flex;align-items:center;justify-content:space-between}
+.mast {height:74px;border-bottom:1px solid var(--ink)}
+.mast strong {gap:10px;letter-spacing:-1.6px;font-size:28px}
+.switch {display:flex;gap:4px}
+.switch button {font:700 15px var(--mono);width:44px;height:44px}
+.switch button[aria-pressed=true] {color:var(--signal);text-decoration:underline 2px;text-underline-offset:6px}
+.switch button:hover,a:hover {color:var(--signal)}
+.intro {position:relative;border-bottom:3px solid var(--ink);padding:24px 0 0;gap:1em}
+.intro>div {padding:10px 0 34px}
+h1 {font:normal clamp(55px,6.9vw,94px)/1 var(--display);letter-spacing:-.042em;text-wrap:balance}
+:lang(pt-BR) h1 {font-size:clamp(48px,5vw,71px)}
+.intro p {color:var(--muted);font-size:18px;margin-top:16px;text-wrap:pretty}
+.orbit {width:32%;flex:none;align-self:flex-end}
+main {display:grid;grid-template-columns:27% 1fr;gap:7%;padding:36px 0 48px}
+section h2,.top>span,.note h3 {
+  font:700 13px/1.5 var(--mono);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+section p,#utc,footer {color:var(--muted);font:14px/1.5 var(--mono)}
+section p {margin:6px 0 23px}
+#tickets {border-top:1px solid var(--ink)}
+#tickets button {
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:0 8px;
+  padding:18px 16px;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+}
+#tickets strong {font:14px var(--mono)}
+#tickets em {font:14px/1.5 Arial,sans-serif;color:var(--muted)}
+#tickets time {grid-area:1/2/3/3;font:500 26px var(--mono);letter-spacing:-.045em}
+#tickets button:hover {background:#e8e9df}
+#tickets button[aria-pressed=true] {background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#tickets [aria-pressed=true] em {color:#dde3dc}
+#tickets [aria-pressed=true] strong:before {content:"";display:inline-block;border-left:7px solid #ff8056;border-block:5px solid transparent;margin-right:8px}
+.top {gap:5px;flex-wrap:wrap}
+#status {font:normal clamp(36px,4vw,56px)/1.1 var(--display);letter-spacing:-.032em;margin:12px 0 22px}
+.instrument,.stations,.note {
+  display:grid;
+  grid-template-columns:29% 1fr;
+  gap:4%;
+  align-items:center;
+  border-top:1px solid var(--line);
+  padding:19px 0;
+}
+:where(.instrument,.stations) div>span:not(.scale span) {color:var(--muted);font-size:15px}
+b {display:block;font-size:34px;line-height:1.1;letter-spacing:-.05em;margin-top:6px}
+#kp {font-size:clamp(56px,6vw,78px);font-weight:500;line-height:.98;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+[data-state=high] #kp {color:var(--signal)}
+.axis {margin:0 9px;text-align:right}
+.scale {position:relative;border-top:1px solid;height:53px;margin-top:23px}
+.scale span {
+  position:absolute;
+  transform:translateX(-50%);
+  font:15px var(--mono);
+  padding-top:22px;
+}
+.scale span:before {content:"";position:absolute;top:0;left:50%;height:17px;border-left:1px solid}
+.scale span:empty:before {height:8px}
+.scale span.threshold,.instrument .axis>span {color:var(--signal);font-weight:bold}
+.scale span.threshold:before {border-width:2px}
+.scale i {position:absolute;bottom:100%;transform:translateX(-50%);border:9px solid transparent;border-top:14px solid var(--ink);border-bottom:none}
 [data-state=missing] .scale i {display:none}
-.ticks,.coverage {margin-top:7px}
-.ticks span:nth-child(2) {transform:translateX(5%);margin-left:11%}
-#bars {display:flex;gap:4px}
-#bars i {flex:1}
-#bars i.on {background:#008576}
-.note {padding:16px 19px;background:#f1f5fa;border-radius:10px;font-size:15px}
-.note p {margin-top:4px}
-article .meta {margin-top:15px}
-footer.wrap {border-top:1px solid #d8e1ed;padding:20px 0 30px;gap:10px;flex-wrap:wrap}
-a {color:#115c66;font-weight:600;text-decoration:none}
-a:hover {text-decoration:underline}
-@media(max-width:760px) {
-  main.wrap {grid-template-columns:1fr;gap:20px;margin:22px auto}
-  nav {height:62px}
-  canvas {opacity:.32;width:360px;right:-155px}
-  .copy {width:100%;padding:22px 0}
-  .copy p {font-size:16px}
-  .hero {min-height:0}
-  #tickets {grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
-  #tickets button {display:block;padding:10px 3px;text-align:center;font-size:13px;border-radius:10px}
-  em {font-size:12px;line-height:1.25;min-height:32px}
-  time {font-size:16px}
-  article {padding:18px}
-  h2 {font-size:24px}
-  .metrics {gap:7%;padding:14px 0}
-  .metrics>div>span {display:block;min-height:42px}
-  b {font-size:30px}
-  .coverage {font-size:12px}
-  #utc {font-size:12px}
-  small {font-size:11px}
+[data-state=high] .scale i {border-top-color:var(--signal)}
+#bars {display:flex;gap:5px;margin:4px 0 8px}
+#bars i {flex:1;height:17px;border:1px solid #808981}
+#bars .on {background:var(--ink);border-color:var(--ink)}
+[data-state=missing] #bars i {border-style:dashed}
+.note {align-items:start;border-color:var(--ink);padding:22px 0 0}
+.note h3 {color:var(--signal);padding-top:3px}
+.note p {font-size:18px;line-height:1.45;text-wrap:pretty}
+.note p+p {font-size:15px;color:var(--muted);margin-top:10px}
+footer {border-top:1px solid var(--ink);padding:20px 0 32px;flex-wrap:wrap;gap:12px;font-size:13px}
+a {color:var(--ink);text-underline-offset:4px;display:inline-block;padding:8px 0}
+a+a {margin-left:20px}
+@media(max-width:1020px){
+  main {grid-template-columns:30% 1fr;gap:5%}
+  #tickets button {padding:16px 10px}
+  #tickets time {font-size:22px}
+  .intro p {font-size:16px}
+  .instrument,.stations,.note {grid-template-columns:32% 1fr}
+}
+@media(max-width:850px){
+  main {display:block;padding:22px 0 30px}
+  section {margin-bottom:26px}
+  section p {display:inline-block;margin:0 0 14px}
+  section h2 {display:inline-block;margin-right:16px}
+  #tickets {display:grid;grid-template-columns:repeat(3,1fr)}
+  #tickets button {display:flex;flex-direction:column;align-items:start;padding:12px;gap:3px}
+  #tickets button+button {border-left:1px solid var(--line)}
+  #tickets time {font-size:24px}
+  .orbit {width:33%;align-self:center}
+}
+@media(max-width:600px){
+  .mast {height:58px}
+  .mast strong {font-size:23px}
+  .mast svg {width:32px}
+  .intro {padding:0}
+  .intro>div {padding:24px 0 20px}
+  h1,:lang(pt-BR) h1 {font-size:clamp(35px,8.8vw,48px);max-width:65%;line-height:1.02}
+  .intro p {margin-top:14px}
+  .orbit {position:absolute;right:0;top:26px;width:34%}
+  section p,#utc {font-size:12px}
+  #tickets button {padding:10px 6px}
+  #tickets strong,#tickets em {font-size:12px}
+  #tickets time {font-size:22px}
+  #tickets [aria-pressed=true] strong:before {margin-right:4px;border-left-width:5px}
+  .top {display:block}
+  #utc {display:block;margin-top:3px}
+  #status {margin:8px 0 16px;font-size:34px}
+  .instrument,.stations {grid-template-columns:34% 1fr;padding:14px 0}
+  #kp {font-size:clamp(38px,11vw,52px)}
+  b {font-size:26px}
+  :where(.instrument,.stations) div>span:not(.scale span) {font-size:13px}
+  .scale span {font-size:12px}
+  .scale {height:40px;margin-top:18px}
+  .axis {margin:0 4px}
+  #bars {gap:3px}
+  .note {display:block;padding-top:14px}
+  .note p {font-size:16px;margin-top:8px}
+  footer {font-size:12px}
 }

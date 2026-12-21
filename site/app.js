@@ -1,8 +1,8 @@
 const labels = {
   en: {
-    demo: 'Space weather demo', title: 'GPS ticket triage',
+    threshold: 'Elevated at Kp ≥ 5', title: 'GPS ticket triage',
     intro: 'Was geomagnetic activity elevated when the GPS issue was reported?',
-    choose: 'Select a sample ticket', date: 'Dec 17, 2026 · São Paulo (UTC−3)',
+    choose: 'Sample tickets', date: 'Dec 17, 2026 · São Paulo (UTC−3)',
     result: 'Assessment', index: 'Planetary Kp', stations: 'Reporting stations',
     real: 'NOAA observation', sim: 'Simulated', ticket: 'Ticket',
     low: 'Below threshold', high: 'Elevated activity', missing: 'No data to assess',
@@ -16,9 +16,9 @@ const labels = {
     credit: 'Unofficial demo · NOAA/SWPC snapshot from Dec 21, 2026'
   },
   pt: {
-    demo: 'Demonstração de clima espacial', title: 'Triagem de chamados de GPS',
+    threshold: 'Elevada com Kp ≥ 5', title: 'Triagem de chamados de GPS',
     intro: 'A atividade geomagnética estava elevada quando a falha de GPS foi relatada?',
-    choose: 'Selecione um chamado fictício', date: '17 dez 2026 · São Paulo (UTC−3)',
+    choose: 'Chamados fictícios', date: '17 dez 2026 · São Paulo (UTC−3)',
     result: 'Avaliação', index: 'Kp planetário', stations: 'Estações participantes',
     real: 'Observação da NOAA', sim: 'Simulação', ticket: 'Chamado',
     low: 'Abaixo do limiar', high: 'Atividade elevada', missing: 'Sem dados para avaliar',
@@ -36,9 +36,18 @@ const labels = {
 const $ = selector => document.querySelector(selector);
 let language = 'en';
 let selected = 0;
+// Three subdivisions per Kp unit match the precision of the SWPC index.
+for (let step = 0; step <= 27; step++) {
+  const tick = document.createElement('span');
+  tick.style.left = (100 * step / 27) + '%';
+  if (step % 3 === 0) tick.textContent = step / 3;
+  if (step === 15) tick.className = 'threshold';
+  $('.scale').append(tick);
+}
+
 const buttons = cases.map((item, i) => {
   const button = document.createElement('button');
-  button.innerHTML = '<span><strong></strong><em></em></span><time></time>';
+  button.innerHTML = '<strong></strong><time></time><em></em>';
   button.querySelector('time').textContent = item.local;
   button.onclick = () => { selected = i; render(); };
   $('#tickets').append(button);
@@ -61,7 +70,8 @@ function render() {
   const c = cases[selected];
   const missing = c.kp === null;
   $('article').dataset.state = c.state;
-  $('#utc').textContent = c.utc + ' UTC';
+  const [day, range] = c.utc.split(' · ');
+  $('#utc').textContent = day + ' / ' + range + ' UTC';
   $('#status').textContent = t[c.state];
   $('#kp').textContent = missing ? '—' : c.kp.toLocaleString(document.documentElement.lang,
     {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -79,52 +89,3 @@ for (const key of Object.keys(labels)) {
   $('#' + key).onclick = () => { language = key; render(); };
 }
 render();
-
-// Orthographic projection of a graticule with a tilted orbital track.
-const ctx = $('canvas').getContext('2d');
-ctx.scale(2, 2);
-ctx.translate(271, 156);
-const tau = Math.PI * 2;
-for (let i = 1; i < 150; i++) {
-  ctx.fillStyle = 'rgba(180,235,255,' + (i % 6 / 10) + ')';
-  ctx.fillRect(i * 139 % 490 - 271, i * 79 % 240 - 156, 1.5, 1.5);
-}
-ctx.rotate(-0.34);
-const glow = ctx.createRadialGradient(-45,-105,0,0,0,154);
-glow.addColorStop(0,'#23878d');
-glow.addColorStop(0.5,'#11445e');
-glow.addColorStop(1,'#091a32');
-ctx.beginPath();
-ctx.arc(0,0,130,0,tau);
-ctx.fillStyle = glow;
-ctx.fill();
-ctx.strokeStyle = '#69e7d577';
-ctx.stroke();
-ctx.lineWidth = 0.75;
-for (let j = -8; j <= 8; j++) {
-  ctx.beginPath();
-  for (let k = -90; k <= 90; k++) {
-    const a = k * tau / 360, b = j * tau / 36;
-    ctx.lineTo(130 * Math.sin(b) * Math.cos(a),130 * Math.sin(a));
-  }
-  ctx.stroke();
-  const y = 130 * Math.sin(j * tau / 36);
-  const x = Math.sqrt(130 ** 2 - y ** 2);
-  ctx.beginPath();
-  ctx.moveTo(-x,y);
-  ctx.lineTo(x,y);
-  ctx.stroke();
-}
-ctx.strokeStyle = '#8ef9df';
-ctx.lineWidth = 1.6;
-ctx.beginPath();
-ctx.ellipse(0,0,210,48,0,-0.92,Math.PI+0.92);
-ctx.stroke();
-for (const a of [0.43,2.15,3.55]) {
-  ctx.beginPath();
-  ctx.arc(210*Math.cos(a),48*Math.sin(a),4,0,tau);
-  ctx.fillStyle = '#b9fff1';
-  ctx.shadowColor = '#50ffdd';
-  ctx.shadowBlur = 16;
-  ctx.fill();
-}

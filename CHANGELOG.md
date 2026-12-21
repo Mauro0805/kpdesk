@@ -1,5 +1,9 @@
 # KpDesk · CHANGELOG
 
+### 0.3.0 · 2026-12-21
+
+Redesigned the ticket view with a calibrated Kp scale, station strip and original satellite drawing. A missing reading has no pointer.
+
 ### 0.2.0 · 2026-12-21
 
 Added an interactive Pages demo with three tickets, Kp scale, station counts and in-place translation.
@@ -11,6 +15,10 @@ Added live and offline Kp lookup, English and Portuguese reports, independent co
 ---
 
 ## Português (Brasil)
+
+### 0.3.0 · 21/12/2026
+
+Nova apresentação dos chamados com escala graduada de Kp, faixa de estações e ilustração original de satélite. A escala fica sem marcador quando falta a leitura.
 
 ### 0.2.0 · 21/12/2026
 

@@ -5,9 +5,10 @@ const { pathToFileURL } = require('node:url');
 const url = process.argv[2] || pathToFileURL('site-dist/index.html').href;
 
 (async () => {
+  require('node:fs').mkdirSync('local', {recursive:true});
   const browser = await chromium.launch();
   try {
-    for (const width of [1280, 375, 320]) {
+    for (const width of [1280, 900, 768, 375, 320]) {
       const page = await browser.newPage({viewport:{width,height:920}});
       const errors = [];
       page.on('pageerror', e => errors.push(e));
@@ -17,9 +18,11 @@ const url = process.argv[2] || pathToFileURL('site-dist/index.html').href;
       await page.evaluate(() => window.testMarker = true);
       for (let i = 0; i < 3; i++) {
         const button = page.locator('#tickets button').nth(i);
-        await button.click();
+        await button.focus();
+        await page.keyboard.press('Enter');
         for (const lang of ['en','pt','en']) {
-          await page.click('#' + lang);
+          await page.focus('#' + lang);
+          await page.keyboard.press('Space');
           const pt = lang === 'pt';
           assert.equal(page.url(), url);
           assert(await page.evaluate(() => window.testMarker));
@@ -31,9 +34,17 @@ const url = process.argv[2] || pathToFileURL('site-dist/index.html').href;
           assert.equal(await read('#kp'), ['0.33','5.00','—'][i].replace('.', pt ? ',' : '.'));
           assert.equal(await read('#count'), ['6 / 8','8 / 8','—'][i]);
           assert.equal(await page.locator('#bars .on').count(), [6,8,0][i]);
+          const pointer = await page.locator('.scale i').boundingBox();
+          if (i === 2) assert.equal(pointer, null);
+          else {
+            const axis = await page.locator('.scale').boundingBox();
+            const expected = axis.x + axis.width * [0.33, 5][i] / 9;
+            assert(Math.abs(pointer.x + pointer.width / 2 - expected) < 1);
+          }
+          assert.equal(await page.getAttribute('#' + lang, 'aria-pressed'), 'true');
           assert(!(await read('body')).includes(pt ? 'GPS ticket triage' : 'Triagem de chamados'));
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-          if (!i && (width === 1280 || width === 375) && pt === (width === 375))
+          if (!i && pt === (width !== 1280) && !process.env.CI)
             await page.screenshot({path:'local/' + width + '.png',fullPage:true});
         }
       }
